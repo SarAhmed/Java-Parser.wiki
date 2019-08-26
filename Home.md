@@ -106,9 +106,9 @@ Method: getMethodDeclerations
   * Returns Array-list of all Methods declarations as Strings.
 ```
 String x = "public class BubbleSort {" +
-          "	public static void main(String[] args) {"+
-				"	}" + 
-				"	public static int m1(String s) {return 0;}" + 
+"	public static void main(String[] args) {"+
+"	}" + 
+"	public static int m1(String s) {return 0;}" + 
 				"	public static void m2(ArrayList<Integer> a) {return}" + 
 				"	public static int m3(int n1, int n2) {return 0;}"+
 				"}" + 
