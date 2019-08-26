@@ -26,20 +26,38 @@ p.addImportStatment(imports);
 Method: getClasses
   * Takes no input.
   * Returns ArrayList of all classes declerations as Strings.
-`String x = "package parser2; " +
-				"public class tmp {" +
-				"	public static void main(String[] args) {"+
-				"	}" + 
-				"}" + 
-				"class tmp2{}" ;
-		parser p=new parser(x);
-System.out.println(p.getClasses());`
+```
+String x = "public class BubbleSort{" +
+"	public static void main(String[] args) {"+
+"	}" + 
+"}" + 
+"class InsertionSort{}" ;
+parser p=new parser(x);
+//returns --> [public class BubbleSort{, class InsertionSort{]*/
+```
 * Get a Class Body<br/>
 Method: getClassBody=
   * Take as an input order(zero-indexed) of the Class.
   * Return the Class's Body as a String.
 ```
+String x = "public class BubbleSort{" +
+"	public static void main(String[] args) {"+
+"	}" + 
+"}" + 
+"class InsertionSort{}" ;
+parser p=new parser(x);
 p.getClassBody(0);
+
+
+/*
+returns:	
+public static void main
+(
+String[] args
+) 
+{	
+}
+*/
 ```
 
 * Refactor/Transform Class Body<br/>
@@ -47,7 +65,33 @@ Method: refactorClassBody
   * Take as an input the order(zero-indexed) of the Class and the new body code.
   * Returns String containing the code after the transformation.
 ```
-p.refactorClassBody(0, "//he new code" + p.getClassBody(0));
+String x = "public class BubbleSort{" +
+"	public static void main(String[] args) {"+
+"	}" + 
+"}" + 
+"class InsertionSort{}" ;
+parser p=new parser(x);
+p.refactorClassBody(1, "String x=\"NEW CODE\";"+p.getClassBody(1));
+
+/*
+returns:
+public class BubbleSort 
+{
+String x
+=
+"NEW CODE"
+;	
+public static void main
+(
+String[] args
+) 
+{	
+}
+}
+class InsertionSort
+{
+}
+*/
 ```
 * Get All Constructor Declarations<br/>
 Method: getClasses
@@ -61,6 +105,14 @@ Method: getMethodDeclerations
   * Takes no input.
   * Returns Array-list of all Methods declarations as Strings.
 ```
+String x = "public class BubbleSort {" +
+          "	public static void main(String[] args) {"+
+				"	}" + 
+				"	public static int m1(String s) {return 0;}" + 
+				"	public static void m2(ArrayList<Integer> a) {return}" + 
+				"	public static int m3(int n1, int n2) {return 0;}"+
+				"}" + 
+				"class InsertionSort{}" ;
 p.getMethodDeclerations();
 ```
 * Get a Method Body<br/>
