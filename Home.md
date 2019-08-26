@@ -27,7 +27,14 @@ Method: getClasses
   * Takes no input.
   * Returns ArrayList of all classes declerations as Strings.
 ```
-p.getClasses();
+`String x = "package parser2; " +
+				"public class tmp {" +
+				"	public static void main(String[] args) {"+
+				"	}" + 
+				"}" + 
+				"class tmp2{}" ;
+		parser p=new parser(x);
+System.out.println(p.getClasses());`
 ```
 * Get a Class Body<br/>
 Method: getClassBody=
