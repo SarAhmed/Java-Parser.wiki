@@ -357,7 +357,7 @@ class InsertionSort
 */
 ```
 
-* <b>Get all Array Assignments (i.e. arr[index] = value;)</><br/>
+* <b>Get all Array Assignments (i.e. arr[index] = value;)</b><br/>
 Method: getArrayAssignment
   * Takes no input.
   * Returns ArrayList of all Array assignments as Strings.
