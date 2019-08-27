@@ -36,7 +36,7 @@ parser p = new parser(x);
 //returns --> [public class BubbleSort{, class InsertionSort{]*/
 ```
 * <b>Get Class Body</b><br/>
-Method: getClassBody=
+Method: getClassBody
   * Take as an input order(one-indexed) of the Class.
   * Return the Class's Body as a String.
 ```java
