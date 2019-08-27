@@ -1,21 +1,21 @@
 Welcome to the Java-Parser wiki!<br/>
 first of all instantiate the parser object
 * using input File
-```
+```java
 File file = new File("BubbleSort.java");
-parser p=new  parser(file);   
+parser p = new  parser(file);   
 ```
 * using input String
-```
+```java
 String s = "public class BubbleSort {}";
-parser p=new  parser(p);
+parser p = new  parser(p);
 ```
 # Methods
 * <b>Add Import Statements</b><br/>
 Method: addImportStatment<br/>
   * Takes as an input the import statements to be added.<br/>
   * Returns String containing the code after the addition.
-```
+```java
 String imports = "import java.io.BufferedReader;\r\n" +
                 "import java.io.File;\r\n"+
                 "import java.io.FileNotFoundException;\r\n" +
@@ -26,26 +26,26 @@ p.addImportStatment(imports);
 Method: getClasses
   * Takes no input.
   * Returns ArrayList of all classes declerations as Strings.
-```
+```java
 String x = "public class BubbleSort{" +
 "	public static void main(String[] args) {"+
 "	}" + 
 "}" + 
 "class InsertionSort{}" ;
-parser p=new parser(x);
+parser p = new parser(x);
 //returns --> [public class BubbleSort{, class InsertionSort{]*/
 ```
 * <b>Get Class Body</b><br/>
 Method: getClassBody=
   * Take as an input order(one-indexed) of the Class.
   * Return the Class's Body as a String.
-```
+```java
 String x = "public class BubbleSort{" +
 "	public static void main(String[] args) {"+
 "	}" + 
 "}" + 
 "class InsertionSort{}" ;
-parser p=new parser(x);
+parser p = new parser(x);
 p.getClassBody(0);
 
 
@@ -64,13 +64,13 @@ String[] args
 Method: refactorClassBody
   * Take as an input the order(one-indexed) of the Class and the new body code.
   * Returns String containing the code after the transformation.
-```
+```java
 String x = "public class BubbleSort{" +
 "	public static void main(String[] args) {"+
 "	}" + 
 "}" + 
 "class InsertionSort{}" ;
-parser p=new parser(x);
+parser p = new parser(x);
 p.refactorClassBody(1, "String x=\"NEW CODE\";"+p.getClassBody(1));
 
 /*
@@ -97,14 +97,14 @@ class InsertionSort
 Method: getClasses
   * Takes no input.
   * Returns ArrayList of all constructors declerations as Strings.
-```
+```java
 p.getConstructorDecleration();
 ```
 * <b>Get All Methods Declarations</b><br/>
 Method: getMethodDeclerations
   * Takes no input.
   * Returns Array-list of all Methods declarations as Strings.
-```
+```java
 String x = "public class BubbleSort {" +
            "	public static void main(String[] args) {"+
            "	}" + 
@@ -113,7 +113,7 @@ String x = "public class BubbleSort {" +
 	   "	public static int m3(int n1, int n2) {return 0;}"+
 	   "}" + 
 	   "class InsertionSort{}" ;
-parser p=new parser(x);
+parser p = new parser(x);
 p.getMethodDeclerations();
 
 /*
@@ -152,7 +152,7 @@ int n2
 Method: getMethodBody
   * Take as an input the order(one-indexed) of the Method.
   * Return the Methods's Body as a String.
-```
+```java
 String x = "public class BubbleSort {" +
            "	public static void main(String[] args) {"+
            "	}" + 
@@ -161,7 +161,7 @@ String x = "public class BubbleSort {" +
 	   "	public static int m3(int n1, int n2) {return 0;}"+
 	   "}" + 
 	   "class InsertionSort{}" ;
-parser p=new parser(x);
+parser p = new parser(x);
 p.getMethodBody(2);
 /*
 returns:
@@ -175,7 +175,7 @@ return 0
 Method: refactorMethodBody
   * Take as an input order(one-indexed) of the Method and the new body code.
   * Returns String containing the code after the transformation.
-```
+```java
 String x = "public class BubbleSort {" +
            "	public static void main(String[] args) {"+
            "	}" + 
@@ -184,7 +184,7 @@ String x = "public class BubbleSort {" +
 	   "	public static int m3(int n1, int n2) {return 0;}"+
 	   "}" + 
 	   "class InsertionSort{}" ;
-parser p=new parser(x);
+parser p = new parser(x);
 p.refactorMethodBody(2, "String x = \"NEW CODE\";"+p.getMethodBody(2));
 /*
 returns:
@@ -249,7 +249,7 @@ class InsertionSort
 Method: getMainMethodBody
   * Takes no input.
   * Return the Methods's Body as a String.
-```
+```java
 String x = "public class BubbleSort {" +
            "	public static void main(String[] args) {"+
            "	}" + 
@@ -258,7 +258,7 @@ String x = "public class BubbleSort {" +
 	   "	public static int m3(int n1, int n2) {return 0;}"+
 	   "}" + 
 	   "class InsertionSort{}" ;
-parser p=new parser(x);
+parser p = new parser(x);
 p.getMainMethodBody();
 /*
 returns:
@@ -274,7 +274,7 @@ String s
 Method: refactorMethodBody
   * Takes as an input the new body code.
   * Returns String containing the code after the transformation.
-```
+```java
 String x = "public class BubbleSort {" +
            "	public static void main(String[] args) {"+
            "	}" + 
@@ -283,7 +283,7 @@ String x = "public class BubbleSort {" +
 	   "	public static int m3(int n1, int n2) {return 0;}"+
 	   "}" + 
 	   "class InsertionSort{}" ;
-parser p=new parser(x);
+parser p = new parser(x);
 p.refactorMainMethodBody("String x = \"HELLO WORLD\";" + p.getMainMethodBody());
 /*
 returns:
@@ -361,7 +361,7 @@ class InsertionSort
 Method: getArrayAssignment
   * Takes no input.
   * Returns ArrayList of all Array assignments as Strings.
-```
+```java
 String x = "public class BubbleSort {" +
 "	public static void main(String[] args) {"+
 "	  	int arr [] = new int [3];"+
@@ -370,7 +370,7 @@ String x = "public class BubbleSort {" +
 "		arr[2] = 2;"+
 "	}" + 
 "}" ;
-parser p=new parser(x);
+parser p = new parser(x);
 p.getArrayAssignment();
 /*
 returns:
@@ -390,12 +390,12 @@ returns:
 Method: refactorArrayAssignment
   * Takes as an input the order(one-indexed) of the array Assignment instruction and the new code to be add instead of the chosen array assignment.
   * Returns String containing the code after the transformation.
-```
+```java
 String x = "public class BubbleSort {" +
 "	public static void main(String[] args) {"+
 "	}" + 
 "}" ;
-parser p=new parser(x);
+parser p = new parser(x);
 p.refactorMainMethodBody("String x = \"HELLO WORLD\";");
 /*
 returns:
