@@ -1,4 +1,4 @@
-Welcome to the Java-Parser wiki!<br/>
+**Welcome to the Java-Parser wiki!**<br/>
 first of all instantiate the parser object
 * using input File
 ```java
